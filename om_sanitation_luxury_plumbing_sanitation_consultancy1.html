@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OM SANITATION | Plumbing Services, Sanitation & Consultancy — Jaipur</title>
+  <meta name="description" content="OM SANITATION — Est. 2019 in Jaipur. Luxury engineering standard plumbing, sanitation, fire-fighting, MEP coordination, and consultancy services." />
+
+  <!-- Google Fonts: Editorial Serif (Cinzel, Cormorant Garamond) + Clean Sans (Manrope, DM Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ivory: {
+              DEFAULT: '#fdfcfa',
+              soft: '#f4f1e9',
+              warm: '#ebe5d6',
+            },
+            navy: {
+              deep: '#07172d',
+              DEFAULT: '#0b223d',
+              light: '#133156',
+            },
+            gold: {
+              DEFAULT: '#b8903d',
+              light: '#d7b56d',
+              pale: '#efe3c6',
+            },
+          },
+          fontFamily: {
+            display: ['Cinzel', 'Georgia', 'serif'],
+            serif: ['Cormorant Garamond', 'Georgia', 'serif'],
+            sans: ['Manrope', 'DM Sans', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            luxury: '0 20px 50px -20px rgba(7, 23, 45, 0.16)',
+            gold: '0 10px 30px -10px rgba(184, 144, 61, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- jsPDF CDN for live branded Portfolio PDF generation -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <style>
+    :root {
+      --ivory: #fdfcfa;
+      --ivory-soft: #f4f1e9;
+      --navy-deep: #07172d;
+      --navy: #0b223d;
+      --gold: #b8903d;
+      --gold-light: #d7b56d;
+    }
+
+    body {
+      background-color: var(--ivory);
+      color: var(--navy-deep);
+      font-family: 'Manrope', 'DM Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle architectural grid texture */
+    .arch-grid {
+      background-image:
+        linear-gradient(to right, rgba(184, 144, 61, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(184, 144, 61, 0.08) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    /* Metallic gold gradient text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #b8903d 0%, #e5c983 48%, #a67c2c 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #c69f4a 0%, #a9802e 100%);
+      color: #07172d;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px -8px rgba(184, 144, 61, 0.45);
+      filter: brightness(1.06);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Nav active link underline */
+    .nav-link {
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 1.5px;
+      background: linear-gradient(90deg, #b8903d, #d7b56d);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* Header scrolled state */
+    .header-scrolled {
+      background: rgba(7, 23, 45, 0.94);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 10px 30px -15px rgba(7, 23, 45, 0.5);
+      border-bottom-color: rgba(215, 181, 109, 0.25);
+    }
+
+    /* Marquee for clients */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-wrap:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f4f1e9; }
+    ::-webkit-scrollbar-thumb { background: #b8903d; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #0b223d; }
+
+    /* Print fallback styles */
+    @media print {
+      header, footer, #toast-container, #back-to-top, #admin-modal, #project-modal, #mobile-drawer {
+        display: none !important;
+      }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-ivory text-navy-deep antialiased selection:bg-gold/30 selection:text-navy-deep">
+
+  <!-- ======================= HEADER ======================= -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-navy-deep/85 backdrop-blur-md border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 group shrink-0">
+          <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-gold/70 bg-ivory p-1 shadow-gold flex items-center justify-center">
+            <img
+              src="logo.png"
+              alt="OM SANITATION Crest Logo"
+              class="w-full h-full object-contain rounded-full mix-blend-multiply"
+              onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+            />
+            <!-- Inline SVG Crest Fallback -->
+            <svg class="hidden w-full h-full p-1" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OM Sanitation Crest">
+              <path d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="#0b223d" stroke="#d7b56d" stroke-width="2.5"/>
+              <path d="M32 10L48 16V30C48 41 40.6 49.2 32 53.5C23.4 49.2 16 41 16 30V16L32 10Z" stroke="#b8903d" stroke-width="1"/>
+              <path d="M32 20C32 20 24 29.5 24 35C24 39.4 27.6 43 32 43C36.4 43 40 39.4 40 35C40 29.5 32 20 32 20Z" stroke="#d7b56d" stroke-width="2" fill="rgba(184,144,61,0.18)"/>
+              <text x="32" y="37" text-anchor="middle" fill="#fdfcfa" font-family="Cinzel, serif" font-size="9" font-weight="700">OM</text>
+            </svg>
+          </div>
+          <div class="leading-tight">
+            <span class="block font-display text-base sm:text-lg tracking-[0.18em] text-ivory font-semibold">OM SANITATION</span>
+            <span class="block text-[10px] sm:text-[11px] uppercase tracking-[0.22em] text-gold-light">Plumbing • Consultancy</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-ivory/85">
+          <a href="#services" class="nav-link hover:text-gold-light transition-colors">Services</a>
+          <a href="#about" class="nav-link hover:text-gold-light transition-colors">About</a>
+          <a href="#projects" class="nav-link hover:text-gold-light transition-colors">Projects</a>
+          <a href="#clients" class="nav-link hover:text-gold-light transition-colors">Clients</a>
+          <a href="#reviews" class="nav-link hover:text-gold-light transition-colors">Reviews</a>
+          <a href="#contact" class="nav-link hover:text-gold-light transition-colors">Contact</a>
+        </nav>
+
+        <!-- Header Actions -->
+        <div class="hidden sm:flex items-center gap-2.5">
+          <button onclick="generatePortfolioPDF()" class="px-3.5 py-2 rounded-lg text-xs font-semibold tracking-wide border border-gold/50 text-gold-light hover:bg-gold/15 transition-colors flex items-center gap-1.5">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+            Portfolio PDF
+          </button>
+          <button onclick="openAdminModal()" title="Admin Panel" class="p-2 rounded-lg border border-ivory/20 text-ivory/80 hover:text-gold-light hover:border-gold/60 transition-colors" aria-label="Open Admin Panel">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </button>
+          <a href="https://wa.me/919929453338?text=Hello%20OM%20SANITATION%2C%20I%20would%20like%20to%20enquire%20about%20plumbing%20and%20consultancy%20services." target="_blank" rel="noopener" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold tracking-wider uppercase">
+            WhatsApp
+          </a>
+        </div>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" onclick="toggleMobileDrawer(true)" class="lg:hidden p-2.5 rounded-lg border border-gold/40 text-gold-light hover:bg-gold/10 transition-colors" aria-label="Open Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================= MOBILE DRAWER ======================= -->
+  <div id="mobile-drawer" class="fixed inset-0 z-50 hidden">
+    <div onclick="toggleMobileDrawer(false)" class="absolute inset-0 bg-navy-deep/75 backdrop-blur-sm"></div>
+    <aside class="absolute right-0 top-0 bottom-0 w-80 max-w-[85vw] bg-navy-deep border-l border-gold/30 p-6 flex flex-col justify-between shadow-2xl">
+      <div>
+        <div class="flex items-center justify-between pb-5 border-b border-gold/20">
+          <span class="font-display text-sm tracking-[0.18em] text-gold-light">OM SANITATION</span>
+          <button onclick="toggleMobileDrawer(false)" class="p-2 rounded-lg text-ivory/80 hover:text-gold-light" aria-label="Close Menu">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <nav class="mt-6 flex flex-col gap-1 text-ivory/90 font-medium">
+          <a href="#services" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">Services</a>
+          <a href="#about" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">About Us</a>
+          <a href="#projects" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">Projects Showcase</a>
+          <a href="#clients" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">Previous Clients</a>
+          <a href="#reviews" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">Client Reviews</a>
+          <a href="#contact" onclick="toggleMobileDrawer(false)" class="px-3 py-3 rounded-lg hover:bg-gold/10 hover:text-gold-light transition-colors">Contact Us</a>
+        </nav>
+      </div>
+      <div class="space-y-3 pt-5 border-t border-gold/20">
+        <button onclick="toggleMobileDrawer(false); generatePortfolioPDF()" class="w-full py-3 rounded-lg border border-gold/50 text-gold-light text-sm font-semibold hover:bg-gold/10 transition-colors">
+          Download Portfolio PDF
+        </button>
+        <button onclick="toggleMobileDrawer(false); openAdminModal()" class="w-full py-2.5 rounded-lg border border-ivory/20 text-ivory/80 text-xs font-semibold hover:border-gold/50 hover:text-gold-light transition-colors">
+          Admin Panel (Protected)
+        </button>
+        <a href="https://wa.me/919929453338" target="_blank" rel="noopener" class="block w-full text-center py-3 rounded-lg btn-gold text-sm font-bold uppercase tracking-wider">
+          WhatsApp Enquiry
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ======================= HERO SECTION ======================= -->
+  <section id="hero" class="relative min-h-screen flex items-center pt-24 pb-16 bg-navy-deep text-ivory overflow-hidden">
+    <!-- Subtle Parallax Backdrop -->
+    <div id="hero-parallax" class="absolute inset-0 pointer-events-none">
+      <div class="absolute inset-0 arch-grid opacity-40"></div>
+      <div class="absolute -top-32 -right-32 w-[520px] h-[520px] rounded-full bg-gold/15 blur-3xl"></div>
+      <div class="absolute -bottom-32 -left-24 w-[460px] h-[460px] rounded-full bg-navy-light/80 blur-3xl"></div>
+      <div class="absolute inset-0 bg-gradient-to-b from-navy-deep/40 via-transparent to-navy-deep"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-gold/40 bg-gold/10 text-gold-light text-xs font-semibold tracking-[0.18em] uppercase mb-6">
+            <span class="w-1.5 h-1.5 rounded-full bg-gold-light"></span>
+            Est. 2019 &bull; 15+ Years Combined Experience &bull; GSTIN: 08AAGFO5263R1ZI
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-semibold leading-[1.12] tracking-wide text-ivory">
+            Precision Engineering in
+            <span class="block text-gold-gradient mt-1">Plumbing, Sanitation</span>
+            <span class="block">&amp; Consultancy</span>
+          </h1>
+
+          <p class="mt-6 text-base sm:text-lg text-ivory/75 max-w-2xl leading-relaxed font-normal">
+            From landmark commercial towers and institutional campuses to luxury residences and industrial facilities across Jaipur &amp; Rajasthan — OM SANITATION delivers BOQ-compliant turnkey execution with near-100% deadline accuracy.
+          </p>
+
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#projects" class="btn-gold px-7 py-3.5 rounded-xl text-xs sm:text-sm font-bold tracking-[0.12em] uppercase inline-flex items-center gap-2">
+              Explore Projects
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+            </a>
+            <a href="#services" class="px-7 py-3.5 rounded-xl text-xs sm:text-sm font-semibold tracking-[0.12em] uppercase border border-ivory/30 text-ivory hover:border-gold-light hover:text-gold-light transition-colors">
+              Our Services
+            </a>
+            <button onclick="generatePortfolioPDF()" class="px-6 py-3.5 rounded-xl text-xs sm:text-sm font-semibold tracking-[0.1em] uppercase border border-gold/50 text-gold-light hover:bg-gold/15 transition-colors inline-flex items-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+              Download Portfolio PDF
+            </button>
+          </div>
+
+          <div class="mt-12 grid grid-cols-2 sm:grid-cols-4 gap-6 pt-8 border-t border-gold/20 max-w-3xl">
+            <div>
+              <div class="font-display text-2xl sm:text-3xl text-gold-light font-semibold">2019</div>
+              <div class="text-xs text-ivory/65 uppercase tracking-wider mt-1">Established</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl text-gold-light font-semibold">15+</div>
+              <div class="text-xs text-ivory/65 uppercase tracking-wider mt-1">Years Experience</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl text-gold-light font-semibold">99%</div>
+              <div class="text-xs text-ivory/65 uppercase tracking-wider mt-1">On-Time Handover</div>
+            </div>
+            <div>
+              <div class="font-display text-2xl sm:text-3xl text-gold-light font-semibold">100%</div>
+              <div class="text-xs text-ivory/65 uppercase tracking-wider mt-1">BOQ Compliance</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Crest Showcase Card -->
+        <div class="lg:col-span-4 hidden lg:block">
+          <div class="relative rounded-3xl border border-gold/35 bg-navy/80 backdrop-blur-md p-8 shadow-2xl">
+            <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-gold/10 via-transparent to-transparent pointer-events-none"></div>
+            <div class="relative text-center">
+              <div class="w-36 h-36 mx-auto rounded-full border-2 border-gold/70 bg-ivory p-2.5 shadow-gold flex items-center justify-center">
+                <img
+                  src="logo.png"
+                  alt="OM SANITATION Crest"
+                  class="w-full h-full object-contain rounded-full mix-blend-multiply"
+                  onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                />
+                <svg class="hidden w-full h-full" viewBox="0 0 64 64" fill="none">
+                  <path d="M32 4L54 12V30C54 44.5 44.2 54.8 32 60C19.8 54.8 10 44.5 10 30V12L32 4Z" fill="#0b223d" stroke="#d7b56d" stroke-width="2.5"/>
+                  <path d="M32 19C32 19 23 29.5 23 35.5C23 40.5 27 44.5 32 44.5C37 44.5 41 40.5 41 35.5C41 29.5 32 19 32 19Z" stroke="#d7b56d" stroke-width="2" fill="rgba(184,144,61,0.18)"/>
+                  <text x="32" y="38" text-anchor="middle" fill="#fdfcfa" font-family="Cinzel, serif" font-size="10" font-weight="700">OM</text>
+                </svg>
+              </div>
+              <h2 class="font-display text-xl tracking-[0.2em] text-gold-light mt-6">OM SANITATION</h2>
+              <p class="font-serif italic text-ivory/75 text-lg mt-1">Jaipur &bull; Rajasthan</p>
+              <div class="my-5 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent"></div>
+              <ul class="space-y-2.5 text-xs text-ivory/80 text-left">
+                <li class="flex items-center gap-2.5"><span class="text-gold-light">&#9670;</span> Proper Documentation &amp; As-Built Drawings</li>
+                <li class="flex items-center gap-2.5"><span class="text-gold-light">&#9670;</span> Work Orders &amp; Completion Certificates</li>
+                <li class="flex items-center gap-2.5"><span class="text-gold-light">&#9670;</span> Commercial, Residential &amp; Industrial</li>
+                <li class="flex items-center gap-2.5"><span class="text-gold-light">&#9670;</span> Experienced Engineering &amp; Site Team</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SERVICES SECTION ======================= -->
+  <section id="services" class="py-20 sm:py-24 bg-ivory relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">Core Capabilities</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-deep mt-2">Engineering Services</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-gold to-gold-light mt-4"></div>
+        </div>
+        <p class="text-navy/70 max-w-xl text-sm sm:text-base leading-relaxed">
+          Click any service card to expand detailed technical scope, BOQ &amp; compliance standards, and start a direct WhatsApp enquiry.
+        </p>
+      </div>
+
+      <div id="services-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT US SECTION ======================= -->
+  <section id="about" class="py-20 sm:py-24 bg-ivory-soft border-y border-gold/20 relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">About OM SANITATION</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-deep mt-2 leading-tight">
+            Built on Documentation, Precision &amp; Trust
+          </h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-gold to-gold-light mt-4 mb-6"></div>
+
+          <p class="text-navy/80 leading-relaxed mb-4">
+            Established in <strong>2019</strong> in Jaipur, <strong>OM SANITATION</strong> brings together over <strong>15+ years of combined industry experience</strong> across engineering, site supervision, and sanitation operations.
+          </p>
+          <p class="text-navy/75 leading-relaxed mb-6">
+            We have successfully executed major commercial, residential, industrial, and institutional projects with strict adherence to <strong>BOQ compliance, proper documentation</strong>, work order tracking, completion certifications, and nearly <strong>100% accurate handover deadlines</strong>.
+          </p>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-ivory border border-gold/25">
+              <div class="text-gold font-display text-sm font-semibold tracking-wide">BOQ &amp; Compliance</div>
+              <p class="text-xs text-navy/70 mt-1">IS-code aligned materials, hydro-testing logs, and transparent billing documentation.</p>
+            </div>
+            <div class="p-4 rounded-xl bg-ivory border border-gold/25">
+              <div class="text-gold font-display text-sm font-semibold tracking-wide">Experienced Site Team</div>
+              <p class="text-xs text-navy/70 mt-1">Dedicated engineers, supervisors, and certified plumbers for seamless coordination.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Animated Count-Up Stats -->
+        <div class="lg:col-span-6 reveal">
+          <div class="grid grid-cols-2 gap-5">
+            <div class="p-7 rounded-2xl bg-navy-deep text-ivory border border-gold/30 shadow-luxury">
+              <div class="font-display text-4xl sm:text-5xl text-gold-light font-semibold">
+                <span class="counter" data-target="15">0</span>+
+              </div>
+              <div class="text-xs uppercase tracking-[0.18em] text-ivory/75 mt-2">Years Industry Experience</div>
+            </div>
+            <div class="p-7 rounded-2xl bg-ivory border border-gold/35 shadow-luxury">
+              <div class="font-display text-4xl sm:text-5xl text-navy-deep font-semibold">
+                <span class="counter" data-target="120">0</span>+
+              </div>
+              <div class="text-xs uppercase tracking-[0.18em] text-navy/70 mt-2">Projects Delivered</div>
+            </div>
+            <div class="p-7 rounded-2xl bg-ivory border border-gold/35 shadow-luxury">
+              <div class="font-display text-4xl sm:text-5xl text-navy-deep font-semibold">
+                <span class="counter" data-target="99">0</span>%
+              </div>
+              <div class="text-xs uppercase tracking-[0.18em] text-navy/70 mt-2">On-Time Handover</div>
+            </div>
+            <div class="p-7 rounded-2xl bg-navy-deep text-ivory border border-gold/30 shadow-luxury">
+              <div class="font-display text-4xl sm:text-5xl text-gold-light font-semibold">
+                <span class="counter" data-target="100">0</span>%
+              </div>
+              <div class="text-xs uppercase tracking-[0.18em] text-ivory/75 mt-2">BOQ Compliance</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PROJECTS SHOWCASE ======================= -->
+  <section id="projects" class="py-20 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">Selected Portfolio</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-deep mt-2">Projects Showcase</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-gold to-gold-light mt-4"></div>
+        </div>
+        <p class="text-navy/70 max-w-xl text-sm sm:text-base">
+          Click any project card to inspect full case-study details, photo gallery, Completion Certificate, and Work Order documents.
+        </p>
+      </div>
+
+      <!-- Filter Tabs & Search -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-10 reveal">
+        <div id="project-filters" class="flex flex-wrap gap-2">
+          <!-- Filter buttons injected by JS -->
+        </div>
+        <div class="relative w-full lg:w-80">
+          <svg class="w-4 h-4 text-gold absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z"/></svg>
+          <input
+            id="project-search"
+            type="text"
+            placeholder="Search title, client, location..."
+            oninput="handleProjectSearch(this.value)"
+            class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-ivory-soft border border-gold/30 text-sm text-navy-deep placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-gold/40"
+          />
+        </div>
+      </div>
+
+      <!-- Projects Grid -->
+      <div id="projects-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= PREVIOUS CLIENTS SECTION ======================= -->
+  <section id="clients" class="py-20 sm:py-24 bg-navy-deep text-ivory overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold-light">Trusted Partnerships</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-semibold text-ivory mt-2">Previous Clients</h2>
+        <div class="w-20 h-0.5 bg-gradient-to-r from-transparent via-gold-light to-transparent mx-auto mt-4"></div>
+      </div>
+
+      <!-- Marquee -->
+      <div class="marquee-wrap overflow-hidden py-4 mb-10 border-y border-gold/20">
+        <div id="clients-marquee" class="marquee-track gap-6">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Interactive Grid -->
+      <div id="clients-grid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 reveal">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CLIENT REVIEWS SECTION ======================= -->
+  <section id="reviews" class="py-20 sm:py-24 bg-ivory-soft border-b border-gold/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">Testimonials</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-deep mt-2">Client Reviews</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-gold to-gold-light mt-4"></div>
+        </div>
+        <div class="flex items-center gap-2" id="review-filters">
+          <button onclick="setReviewFilter('all')" data-rfilter="all" class="px-4 py-2 rounded-lg text-xs font-semibold border border-gold/40 bg-navy-deep text-gold-light">All</button>
+          <button onclick="setReviewFilter('5')" data-rfilter="5" class="px-4 py-2 rounded-lg text-xs font-semibold border border-gold/40 text-navy-deep hover:bg-gold/10">5 &#9733;</button>
+          <button onclick="setReviewFilter('4')" data-rfilter="4" class="px-4 py-2 rounded-lg text-xs font-semibold border border-gold/40 text-navy-deep hover:bg-gold/10">4 &#9733;+</button>
+        </div>
+      </div>
+
+      <div id="reviews-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT SECTION ======================= -->
+  <section id="contact" class="py-20 sm:py-24 bg-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12">
+        <div class="lg:col-span-5 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.24em] text-gold">Get In Touch</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-semibold text-navy-deep mt-2">Start Your Project</h2>
+          <div class="w-20 h-0.5 bg-gradient-to-r from-gold to-gold-light mt-4 mb-6"></div>
+          <p class="text-navy/75 text-sm sm:text-base leading-relaxed mb-8">
+            Reach out for BOQ estimates, plumbing consultancy, turnkey execution, or portfolio documentation for your upcoming project.
+          </p>
+
+          <div class="space-y-4">
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-ivory-soft border border-gold/25">
+              <div class="w-10 h-10 rounded-lg bg-navy-deep text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-gold">Office Address</div>
+                <p class="text-sm text-navy-deep mt-0.5">24/29 Someshwarpuri, Jhalana Doongri, Bai Ji Ki Kothi, Jaipur, Rajasthan</p>
+              </div>
+            </div>
+
+            <a href="tel:+919929453338" class="flex items-start gap-4 p-4 rounded-xl bg-ivory-soft border border-gold/25 hover:border-gold transition-colors">
+              <div class="w-10 h-10 rounded-lg bg-navy-deep text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-gold">Phone / WhatsApp</div>
+                <p class="text-sm text-navy-deep font-semibold mt-0.5">+91 9929453338</p>
+              </div>
+            </a>
+
+            <a href="mailto:omsanitation3642@gmail.com" class="flex items-start gap-4 p-4 rounded-xl bg-ivory-soft border border-gold/25 hover:border-gold transition-colors">
+              <div class="w-10 h-10 rounded-lg bg-navy-deep text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-gold">Email</div>
+                <p class="text-sm text-navy-deep font-semibold mt-0.5">omsanitation3642@gmail.com</p>
+              </div>
+            </a>
+
+            <div class="flex items-start gap-4 p-4 rounded-xl bg-ivory-soft border border-gold/25">
+              <div class="w-10 h-10 rounded-lg bg-navy-deep text-gold-light flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-gold">GSTIN</div>
+                <p class="text-sm text-navy-deep font-semibold tracking-wider mt-0.5">08AAGFO5263R1ZI</p>
+              </div>
+            </div>
+          </div>
+          <p class="text-xs text-ivory/65 mt-4 leading-relaxed max-w-sm">
+            24/29 Someshwarpuri, Jhalana Doongri, Bai Ji Ki Kothi, Jaipur, Rajasthan<br />
+            Phone: +91 9929453338 &bull; Email: omsanitation3642@gmail.com<br />
+            GSTIN: <span class="text-gold-light font-semibold tracking-wider">08AAGFO5263R1ZI</span>
+          </p>
+        </div>
+
+        <div class="md:col-span-4">
+          <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-light mb-3">Navigation</div>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+            <a href="#services" class="hover:text-gold-light transition-colors">Services</a>
+            <a href="#about" class="hover:text-gold-light transition-colors">About Us</a>
+            <a href="#projects" class="hover:text-gold-light transition-colors">Projects</a>
+            <a href="#clients" class="hover:text-gold-light transition-colors">Clients</a>
+            <a href="#reviews" class="hover:text-gold-light transition-colors">Reviews</a>
+            <a href="#contact" class="hover:text-gold-light transition-colors">Contact</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3 md:text-right flex flex-col md:items-end justify-between gap-4">
+          <button onclick="generatePortfolioPDF()" class="px-4 py-2 rounded-lg border border-gold/45 text-gold-light text-xs font-semibold hover:bg-gold/15 transition-colors">
+            Download Portfolio PDF
+          </button>
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 text-xs text-ivory/60 hover:text-gold-light transition-colors">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            Admin Panel
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-ivory/50">
+        <div>&copy; <span id="year-span"></span> OM SANITATION. All rights reserved.</div>
+        <div>Royal Ivory &bull; Midnight Navy &bull; Metallic Gold Edition</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================= PROJECT DETAIL MODAL ======================= -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeProjectModal()" class="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 h-full overflow-y-auto p-4 sm:p-6 flex items-start justify-center">
+      <div class="w-full max-w-5xl bg-ivory rounded-3xl border border-gold/40 shadow-2xl overflow-hidden my-6">
+        <div class="bg-navy-deep text-ivory px-6 py-5 flex items-center justify-between border-b border-gold/30">
+          <div>
+            <span id="pm-category" class="text-[11px] uppercase tracking-[0.22em] text-gold-light font-semibold">Category</span>
+            <h3 id="pm-title" class="font-display text-xl sm:text-2xl text-ivory mt-0.5">Project Title</h3>
+          </div>
+          <button onclick="closeProjectModal()" class="p-2 rounded-xl border border-ivory/20 text-ivory/80 hover:text-gold-light hover:border-gold/50 transition-colors" aria-label="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div id="pm-body" class="p-6 sm:p-8 space-y-8">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= ADMIN PANEL MODAL ======================= -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden">
+    <div onclick="closeAdminModal()" class="absolute inset-0 bg-navy-deep/80 backdrop-blur-sm"></div>
+    <div class="relative z-10 h-full overflow-y-auto p-4 sm:p-6 flex items-start justify-center">
+      <div class="w-full max-w-5xl bg-ivory rounded-3xl border border-gold/40 shadow-2xl overflow-hidden my-6">
+        <div class="bg-navy-deep text-ivory px-6 py-4 flex items-center justify-between border-b border-gold/30">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gold/20 border border-gold/50 flex items-center justify-center text-gold-light">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+            </div>
+            <div>
+              <h3 class="font-display text-lg text-gold-light tracking-wider">OM SANITATION Admin</h3>
+              <p class="text-[11px] text-ivory/60">Live CRUD • IndexedDB + localStorage persistence</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="admin-logout-btn" onclick="logoutAdmin()" class="hidden px-3 py-1.5 rounded-lg text-xs border border-gold/40 text-gold-light hover:bg-gold/15">Lock / Logout</button>
+            <button onclick="closeAdminModal()" class="p-2 rounded-xl border border-ivory/20 text-ivory/80 hover:text-gold-light" aria-label="Close Admin">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Password Gate -->
+        <div id="admin-gate" class="p-8 sm:p-12 max-w-md mx-auto text-center">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-navy-deep text-gold-light flex items-center justify-center mb-4">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <h4 class="font-display text-xl text-navy-deep">Protected Area</h4>
+          <p class="text-xs text-navy/65 mt-1 mb-6">Enter admin password to manage projects, certificates, work orders, clients, and reviews.</p>
+          <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+            <input id="admin-pass-input" type="password" placeholder="Enter password" required class="w-full px-4 py-3 rounded-xl bg-ivory-soft border border-gold/40 text-sm text-center focus:outline-none focus:ring-2 focus:ring-gold/50" />
+            <button type="submit" class="w-full btn-gold py-3 rounded-xl text-xs font-bold uppercase tracking-widest">Unlock Admin Panel</button>
+          </form>
+        </div>
+
+        <!-- Admin Workspace -->
+        <div id="admin-workspace" class="hidden p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-gold/25">
+            <div class="flex flex-wrap gap-2">
+              <button onclick="switchAdminTab('projects')" data-atab="projects" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-navy-deep text-gold-light">Projects</button>
+              <button onclick="switchAdminTab('clients')" data-atab="clients" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-gold/40 text-navy-deep">Clients</button>
+              <button onclick="switchAdminTab('reviews')" data-atab="reviews" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-gold/40 text-navy-deep">Reviews</button>
+              <button onclick="switchAdminTab('backup')" data-atab="backup" class="px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-gold/40 text-navy-deep">Backup / Reset</button>
+            </div>
+          </div>
+
+          <div id="admin-tab-content">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================= BACK TO TOP & TOASTS ======================= -->
+  <button id="back-to-top" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="fixed bottom-6 right-6 z-30 hidden p-3 rounded-full bg-navy-deep text-gold-light border border-gold/50 shadow-luxury hover:bg-gold hover:text-navy-deep transition-colors" aria-label="Back to top">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+  </button>
+
+  <div id="toast-container" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none"></div>
+
+  <!-- ======================= APPLICATION SCRIPT ======================= -->
+  <script>
+    /* ============================================================
+       1. CONSTANTS, DEFAULT DATA & INDEXEDDB WRAPPER
+       ============================================================ */
+    const LS_KEY = 'om_sanitation_data_v1';
+    const IDB_NAME = 'om_sanitation_files_db';
+    const IDB_STORE = 'files';
+    const ADMIN_PASS = 'jaideep@7721';
+
+    const SERVICES_DATA = [
+      {
+        id: 'water-supply',
+        title: 'Water Supply Systems',
+        short: 'Hydro-pneumatic, gravity-fed, and pressurized potable water networks designed for zero-loss distribution.',
+        scope: 'CPVC, PPR, GI & SS piping, booster pump rooms, OH/UG tank automation, pressure zoning, and hydro-testing.',
+        compliance: 'IS 1172 / IS 2065 & BOQ pressure-test logs',
+      },
+      {
+        id: 'drainage',
+        title: 'Drainage & Sewerage',
+        short: 'Soil, waste, rainwater harvesting, and external sewerage networks engineered for long-term flow reliability.',
+        scope: 'SWR uPVC stacks, inspection chambers, grease traps, STP/ETP tie-ins, and storm-water recharge shafts.',
+        compliance: 'IS 1742 / NBC Part 9 gradient & smoke testing',
+      },
+      {
+        id: 'sanitary',
+        title: 'Sanitary Installation',
+        short: 'Precision fixture installation for luxury residences, hospitality suites, and high-traffic commercial cores.',
+        scope: 'Concealed cisterns, wall-hung WCs, sensor faucets, luxury wellness fittings, and alignment QA.',
+        compliance: 'Manufacturer specs & leak-free commissioning',
+      },
+      {
+        id: 'fire-fighting',
+        title: 'Fire-Fighting Lines',
+        short: 'Wet risers, downcomers, hydrant loops, and sprinkler networks built to safety and NBC fire norms.',
+        scope: 'MS Class-C piping, landing valves, hose reels, pump room headers, and pressure gauge calibration.',
+        compliance: 'NBC Part 4 / IS 3844 hydro-test certified',
+      },
+      {
+        id: 'mep',
+        title: 'MEP Coordination',
+        short: 'Seamless clash-free coordination between Mechanical, Electrical, HVAC, and Public Health Engineering teams.',
+        scope: 'Shop drawing reviews, shaft sizing, slab sleeve marking, and site RFI resolution.',
+        compliance: 'As-built documentation & multi-discipline sign-off',
+      },
+      {
+        id: 'turnkey',
+        title: 'Turnkey Execution',
+        short: 'End-to-end material procurement, skilled manpower deployment, site supervision, and timely handover.',
+        scope: 'Milestone scheduling, BOQ tracking, quality audits, snag closure, and completion documentation.',
+        compliance: 'Work order milestones & completion certificates',
+      },
+      {
+        id: 'consultancy',
+        title: 'Plumbing Consultancy',
+        short: 'Technical advisory, BOQ preparation, value engineering, and hydraulic design audits for architects & builders.',
+        scope: 'Feasibility studies, tender documentation, vendor evaluation, and site inspection reports.',
+        compliance: 'Transparent cost engineering & IS standards',
+      },
+    ];
+
+    const DEFAULT_STATE = {
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'Malviya Business Galleria',
+          category: 'Commercial',
+          client: 'Khandelwal Infra Group',
+          location: 'Malviya Nagar, Jaipur',
+          year: '2025',
+          status: 'Completed',
+          value: '₹48.5 Lakhs • Turnkey PHE & Fire',
+          description: 'Complete internal and external water supply, SWR drainage, sanitary fixture installation, and wet-riser fire-fighting network for a 6-floor commercial complex in Malviya Nagar.',
+          highlights: ['100% BOQ compliance with zero variation disputes', 'Hydro-tested at 10 kg/cm² with signed QA sheets', 'Handed over 4 days ahead of committed deadline'],
+          photos: [
+            { id: 'url-p1', name: 'Site View', url: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=80' }
+          ],
+          certificate: { ref: 'CC/OM/2025/014', date: '2025-03-18', fileId: null, fileName: '' },
+          workOrder: { ref: 'WO/KIG/2024/89', date: '2024-06-10', fileId: null, fileName: '' },
+          attachments: [],
+        },
+        {
+          id: 'proj-2',
+          title: 'Royal Crest Residences',
+          category: 'Residential',
+          client: 'Surya Estates Pvt. Ltd.',
+          location: 'Vaishali Nagar, Jaipur',
+          year: '2025',
+          status: 'Completed',
+          value: '₹32.0 Lakhs • Luxury Sanitary & Water',
+          description: 'High-end concealed plumbing, hydro-pneumatic booster system, solar hot-water circulation loop, and designer sanitaryware installation across 24 luxury apartments.',
+          highlights: ['Dedicated pressure-zoning for top & lower floors', 'Concealed cistern & sensor fitting alignment', 'Complete as-built riser drawings handed over'],
+          photos: [
+            { id: 'url-p2', name: 'Tower Exterior', url: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1000&q=80' }
+          ],
+          certificate: { ref: 'CC/OM/2025/022', date: '2025-07-04', fileId: null, fileName: '' },
+          workOrder: { ref: 'WO/SEPL/2024/112', date: '2024-09-02', fileId: null, fileName: '' },
+          attachments: [],
+        },
+        {
+          id: 'proj-3',
+          title: 'Sitapura Precision Plant',
+          category: 'Industrial',
+          client: 'Aravalli Engineering Works',
+          location: 'Sitapura Industrial Area, Jaipur',
+          year: '2024',
+          status: 'Completed',
+          value: '₹61.0 Lakhs • Industrial Piping & Fire',
+          description: 'Heavy-duty process water lines, MS fire hydrant loop, external storm drainage, and ETP discharge tie-ins executed while maintaining active plant safety norms.',
+          highlights: ['Zero safety incidents during 8-month execution', 'MS Class-C fire loop with full pressure log', 'Documented daily progress & BOQ reconciliation'],
+          photos: [
+            { id: 'url-p3', name: 'Industrial Complex', url: 'https://images.unsplash.com/photo-1581094794329-c8112a89af12?auto=format&fit=crop&w=1000&q=80' }
+          ],
+          certificate: { ref: 'CC/OM/2024/039', date: '2024-11-28', fileId: null, fileName: '' },
+          workOrder: { ref: 'WO/AEW/2024/19', date: '2024-03-14', fileId: null, fileName: '' },
+          attachments: [],
+        },
+        {
+          id: 'proj-4',
+          title: 'Heritage Knowledge Campus',
+          category: 'Institutional',
+          client: 'Jaipur Academic Trust',
+          location: 'Jagatpura, Jaipur',
+          year: '2024',
+          status: 'Completed',
+          value: '₹44.0 Lakhs • Campus PHE & Consultancy',
+          description: 'Plumbing consultancy, BOQ engineering, rainwater harvesting shafts, and turnkey sanitary execution for an academic block and hostel wing.',
+          highlights: ['Water-saving aerator fixtures reducing use by 28%', 'Dual-plumbing & recharge shaft network', 'On-time handover prior to academic session'],
+          photos: [
+            { id: 'url-p4', name: 'Campus Block', url: 'https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80' }
+          ],
+          certificate: { ref: 'CC/OM/2024/018', date: '2024-05-20', fileId: null, fileName: '' },
+          workOrder: { ref: 'WO/JAT/2023/44', date: '2023-10-05', fileId: null, fileName: '' },
+          attachments: [],
+        },
+      ],
+      clients: [
+        { id: 'cl-1', name: 'Khandelwal Infra Group', sector: 'Commercial', notes: 'Multiple retail & office blocks across Malviya Nagar.' },
+        { id: 'cl-2', name: 'Surya Estates Pvt. Ltd.', sector: 'Residential', notes: 'Luxury apartments and villa developments in Jaipur.' },
+        { id: 'cl-3', name: 'Aravalli Engineering Works', sector: 'Industrial', notes: 'Process water & fire-fighting systems at Sitapura.' },
+        { id: 'cl-4', name: 'Jaipur Academic Trust', sector: 'Institutional', notes: 'Campus sanitation & consultancy partner since 2022.' },
+      ],
+      reviews: [
+        { id: 'rv-1', name: 'Rajesh Khandelwal', role: 'Director, Khandelwal Infra', project: 'Malviya Business Galleria', rating: 5, text: 'Exceptional documentation and timeline discipline. Their BOQ clarity and hydro-testing records made our handover completely effortless.' },
+        { id: 'rv-2', name: 'Vikram Rathore', role: 'Project Head, Surya Estates', project: 'Royal Crest Residences', rating: 5, text: 'Clean workmanship on every concealed line and luxury sanitary fitting. The site team was proactive and coordinated smoothly with our architects.' },
+        { id: 'rv-3', name: 'Anil Sharma', role: 'Operations Lead, Aravalli Eng.', project: 'Sitapura Precision Plant', rating: 4, text: 'Strong technical command over industrial piping and fire lines. Completed on schedule with strict adherence to safety protocols.' },
+      ],
+    };
+
+    /* IndexedDB Helper for Binary Files / DataURLs */
+    const idb = {
+      open() {
+        return new Promise((resolve, reject) => {
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) {
+              req.result.createObjectStore(IDB_STORE, { keyPath: 'id' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async set(id, dataUrl, name, mime) {
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put({ id, dataUrl, name, mime });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => reject(tx.error);
+        });
+      },
+      async get(id) {
+        if (!id) return null;
+        const db = await this.open();
+        return new Promise((resolve, reject) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(id);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
+        });
+      },
+      async del(id) {
+        if (!id) return;
+        const db = await this.open();
+        return new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(id);
+          tx.oncomplete = () => resolve(true);
+        });
+      },
+    };
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function escapeHtml(str = '') {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* App State */
+    let appState = loadState();
+    let activeProjectCategory = 'All';
+    let projectSearchQuery = '';
+    let activeReviewFilter = 'all';
+    let isAdminUnlocked = false;
+    let activeAdminTab = 'projects';
+    let editingProjectId = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.projects)) return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      localStorage.setItem(LS_KEY, JSON.stringify(appState));
+    }
+
+    /* ============================================================
+       2. TOASTS, HEADER, SCROLL-SPY, REVEALS & COUNTERS
+       ============================================================ */
+    function showToast(msg, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      const bg = type === 'error' ? 'bg-red-900 border-red-400/60' : 'bg-navy-deep border-gold/60';
+      el.className = `pointer-events-auto px-5 py-2.5 rounded-full border text-ivory text-xs font-semibold shadow-2xl flex items-center gap-2 transition-all duration-300 ${bg}`;
+      el.innerHTML = `<span class="w-2 h-2 rounded-full ${type === 'error' ? 'bg-red-300' : 'bg-gold-light'}"></span>${escapeHtml(msg)}`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(8px)';
+        setTimeout(() => el.remove(), 300);
+      }, 2800);
+    }
+
+    function toggleMobileDrawer(open) {
+      document.getElementById('mobile-drawer').classList.toggle('hidden', !open);
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      document.getElementById('site-header').classList.toggle('header-scrolled', y > 40);
+      document.getElementById('back-to-top').classList.toggle('hidden', y < 400);
+
+      // Subtle hero parallax
+      const hp = document.getElementById('hero-parallax');
+      if (hp && y < 900) {
+        hp.style.transform = `translateY(${y * 0.16}px)`;
+      }
+
+      // Scroll-spy active nav
+      const sections = ['services', 'about', 'projects', 'clients', 'reviews', 'contact'];
+      let current = '';
+      for (const id of sections) {
+        const sec = document.getElementById(id);
+        if (sec && y >= sec.offsetTop - 160) current = id;
+      }
+      document.querySelectorAll('.nav-link').forEach((a) => {
+        a.classList.toggle('active', a.getAttribute('href') === `#${current}`);
+      });
+    });
+
+    function initObservers() {
+      const revealObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            revealObs.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => revealObs.observe(el));
+
+      const counterObs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          const el = e.target;
+          const target = parseInt(el.dataset.target, 10) || 0;
+          let cur = 0;
+          const step = Math.max(1, Math.ceil(target / 40));
+          const timer = setInterval(() => {
+            cur = Math.min(target, cur + step);
+            el.textContent = cur;
+            if (cur >= target) clearInterval(timer);
+          }, 28);
+          counterObs.unobserve(el);
+        });
+      }, { threshold: 0.4 });
+      document.querySelectorAll('.counter').forEach((el) => counterObs.observe(el));
+    }
+
+    /* ============================================================
+       3. SERVICES RENDERING (EXPANDABLE CARDS)
+       ============================================================ */
+    let expandedServiceId = null;
+
+    function renderServices() {
+      const grid = document.getElementById('services-grid');
+      grid.innerHTML = SERVICES_DATA.map((s, idx) => {
+        const open = expandedServiceId === s.id;
+        return `
+          <div onclick="toggleService('${s.id}')" class="cursor-pointer rounded-2xl border ${open ? 'border-gold bg-navy-deep text-ivory shadow-luxury' : 'border-gold/25 bg-ivory-soft/60 text-navy-deep hover:border-gold hover:bg-ivory'} p-6 transition-all duration-300">
+            <div class="flex items-start justify-between gap-4">
+              <div class="text-xs font-display tracking-[0.2em] ${open ? 'text-gold-light' : 'text-gold'}">0${idx + 1}</div>
+              <span class="w-7 h-7 rounded-full border ${open ? 'border-gold-light text-gold-light rotate-45' : 'border-gold/40 text-gold'} flex items-center justify-center transition-transform">+</span>
+            </div>
+            <h3 class="font-display text-lg font-semibold mt-4 ${open ? 'text-ivory' : 'text-navy-deep'}">${escapeHtml(s.title)}</h3>
+            <p class="text-sm mt-2 leading-relaxed ${open ? 'text-ivory/75' : 'text-navy/70'}">${escapeHtml(s.short)}</p>
+            ${open ? `
+              <div class="mt-5 pt-4 border-t border-gold/25 space-y-3 text-xs">
+                <div><span class="text-gold-light font-semibold uppercase tracking-wider">Scope:</span> <span class="text-ivory/80">${escapeHtml(s.scope)}</span></div>
+                <div><span class="text-gold-light font-semibold uppercase tracking-wider">Standards:</span> <span class="text-ivory/80">${escapeHtml(s.compliance)}</span></div>
+                <a href="https://wa.me/919929453338?text=${encodeURIComponent('Hello OM SANITATION, I want details for ' + s.title)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" class="inline-flex items-center gap-2 mt-2 btn-gold px-4 py-2 rounded-lg text-[11px] font-bold uppercase tracking-wider">
+                  Enquire on WhatsApp &rarr;
+                </a>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleService(id) {
+      expandedServiceId = expandedServiceId === id ? null : id;
+      renderServices();
+    }
+
+    /* ============================================================
+       4. PROJECTS SHOWCASE & CASE-STUDY MODAL
+       ============================================================ */
+    function renderProjectFilters() {
+      const cats = ['All', 'Commercial', 'Residential', 'Industrial', 'Institutional'];
+      document.getElementById('project-filters').innerHTML = cats.map((c) => {
+        const active = activeProjectCategory === c;
+        return `<button onclick="setProjectCategory('${c}')" class="px-4 py-2 rounded-xl text-xs font-semibold tracking-wide border transition-colors ${active ? 'bg-navy-deep text-gold-light border-navy-deep' : 'bg-ivory-soft text-navy-deep border-gold/30 hover:border-gold'}">${c}</button>`;
+      }).join('');
+    }
+
+    function setProjectCategory(c) {
+      activeProjectCategory = c;
+      renderProjectFilters();
+      renderProjects();
+    }
+
+    function handleProjectSearch(val) {
+      projectSearchQuery = val.trim().toLowerCase();
+      renderProjects();
+    }
+
+    async function renderProjects() {
+      const grid = document.getElementById('projects-grid');
+      const filtered = appState.projects.filter((p) => {
+        const matchCat = activeProjectCategory === 'All' || p.category === activeProjectCategory;
+        const blob = `${p.title} ${p.client} ${p.location} ${p.category} ${p.description}`.toLowerCase();
+        const matchQ = !projectSearchQuery || blob.includes(projectSearchQuery);
+        return matchCat && matchQ;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="col-span-full py-12 text-center text-navy/60 border border-dashed border-gold/40 rounded-2xl">No projects match your current filter.</div>`;
+        return;
+      }
+
+      const cards = await Promise.all(filtered.map(async (p) => {
+        let thumb = 'https://placehold.co/800x520/0b223d/d7b56d?text=OM+SANITATION';
+        if (p.photos && p.photos.length) {
+          const first = p.photos[0];
+          if (first.url) thumb = first.url;
+          else if (first.fileId) {
+            const rec = await idb.get(first.fileId);
+            if (rec && rec.dataUrl) thumb = rec.dataUrl;
+          }
+        }
+        return `
+          <article onclick="openProjectModal('${p.id}')" class="group cursor-pointer rounded-2xl overflow-hidden bg-ivory border border-gold/25 hover:border-gold shadow-sm hover:shadow-luxury transition-all duration-300 flex flex-col">
+            <div class="relative h-52 overflow-hidden bg-navy-deep">
+              <img src="${thumb}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://placehold.co/800x520/0b223d/d7b56d?text=OM+SANITATION'" />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/80 via-transparent to-transparent"></div>
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-navy-deep/85 border border-gold/50 text-gold-light text-[10px] font-bold uppercase tracking-widest">${escapeHtml(p.category)}</span>
+              <span class="absolute bottom-3 left-3 text-xs text-ivory/90 font-medium">${escapeHtml(p.location)}</span>
+            </div>
+            <div class="p-5 flex-1 flex flex-col">
+              <h3 class="font-display text-lg font-semibold text-navy-deep group-hover:text-gold transition-colors">${escapeHtml(p.title)}</h3>
+              <p class="text-xs text-navy/65 mt-1">Client: ${escapeHtml(p.client)} &bull; ${escapeHtml(p.year || '')}</p>
+              <p class="text-sm text-navy/75 mt-3 line-clamp-2 flex-1">${escapeHtml(p.description)}</p>
+              <div class="mt-4 pt-3 border-t border-gold/20 flex items-center justify-between text-xs font-semibold text-gold">
+                <span>View Case Study &amp; Docs</span>
+                <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+              </div>
+            </div>
+          </article>
+        `;
+      }));
+
+      grid.innerHTML = cards.join('');
+    }
+
+    let modalGalleryPhotos = [];
+
+    async function openProjectModal(projectId) {
+      const p = appState.projects.find((x) => x.id === projectId);
+      if (!p) return;
+
+      document.getElementById('pm-category').textContent = `${p.category} • ${p.status || 'Completed'}`;
+      document.getElementById('pm-title').textContent = p.title;
+
+      // Resolve gallery photos
+      modalGalleryPhotos = [];
+      for (const ph of (p.photos || [])) {
+        if (ph.url) modalGalleryPhotos.push({ src: ph.url, name: ph.name || 'Photo' });
+        else if (ph.fileId) {
+          const rec = await idb.get(ph.fileId);
+          if (rec) modalGalleryPhotos.push({ src: rec.dataUrl, name: rec.name || ph.name || 'Photo' });
+        }
+      }
+
+      const certRec = p.certificate?.fileId ? await idb.get(p.certificate.fileId) : null;
+      const woRec = p.workOrder?.fileId ? await idb.get(p.workOrder.fileId) : null;
+
+      const attRows = [];
+      for (const att of (p.attachments || [])) {
+        const rec = att.fileId ? await idb.get(att.fileId) : null;
+        attRows.push({ name: att.name, rec });
+      }
+
+      const mainImg = modalGalleryPhotos[0]?.src || 'https://placehold.co/900x520/0b223d/d7b56d?text=Project+Photo';
+
+      document.getElementById('pm-body').innerHTML = `
+        <div class="grid md:grid-cols-12 gap-6">
+          <div class="md:col-span-7 space-y-3">
+            <div class="rounded-2xl overflow-hidden bg-navy-deep aspect-[16/10] border border-gold/25">
+              <img id="pm-main-photo" src="${mainImg}" alt="${escapeHtml(p.title)}" class="w-full h-full object-cover" />
+            </div>
+            ${modalGalleryPhotos.length > 1 ? `
+              <div class="flex gap-2 overflow-x-auto pb-1">
+                ${modalGalleryPhotos.map((m, i) => `
+                  <button onclick="document.getElementById('pm-main-photo').src='${m.src}'" class="w-20 h-14 rounded-lg overflow-hidden border border-gold/40 shrink-0 hover:opacity-90">
+                    <img src="${m.src}" alt="${escapeHtml(m.name)}" class="w-full h-full object-cover" />
+                  </button>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+          <div class="md:col-span-5 space-y-4">
+            <div class="p-4 rounded-2xl bg-ivory-soft border border-gold/25 space-y-2.5 text-sm">
+              <div><span class="text-xs uppercase tracking-wider text-gold font-bold block">Client</span>${escapeHtml(p.client)}</div>
+              <div><span class="text-xs uppercase tracking-wider text-gold font-bold block">Location</span>${escapeHtml(p.location)}</div>
+              <div><span class="text-xs uppercase tracking-wider text-gold font-bold block">Year / Status</span>${escapeHtml(p.year || '-')} &bull; ${escapeHtml(p.status || 'Completed')}</div>
+              <div><span class="text-xs uppercase tracking-wider text-gold font-bold block">Scope / Value</span>${escapeHtml(p.value || 'Turnkey Execution')}</div>
+            </div>
+            <div>
+              <h4 class="font-display text-sm uppercase tracking-wider text-navy-deep mb-2">Key Highlights</h4>
+              <ul class="space-y-1.5 text-xs text-navy/80">
+                ${(p.highlights || []).map((h) => `<li class="flex items-start gap-2"><span class="text-gold">&#9670;</span><span>${escapeHtml(h)}</span></li>`).join('')}
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-display text-base text-navy-deep mb-2">Project Description</h4>
+          <p class="text-sm text-navy/80 leading-relaxed">${escapeHtml(p.description)}</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-5">
+          ${renderDocCard('Completion Certificate', p.certificate, certRec)}
+          ${renderDocCard('Work Order', p.workOrder, woRec)}
+        </div>
+
+        ${attRows.length ? `
+          <div>
+            <h4 class="font-display text-sm uppercase tracking-wider text-navy-deep mb-3">Supporting Documents</h4>
+            <div class="space-y-2">
+              ${attRows.map((a) => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-ivory-soft border border-gold/25 text-xs">
+                  <span class="font-semibold text-navy-deep">${escapeHtml(a.name)}</span>
+                  ${a.rec ? `<a href="${a.rec.dataUrl}" download="${escapeHtml(a.rec.name || a.name)}" class="text-gold font-bold hover:underline">Download</a>` : `<span class="text-navy/45">No file</span>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+      `;
+
+      document.getElementById('project-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function renderDocCard(title, meta, rec) {
+      const ref = meta?.ref || 'Not provided';
+      const date = meta?.date || '-';
+      const hasFile = rec && rec.dataUrl;
+      const isImg = hasFile && (rec.mime || '').startsWith('image/');
+      return `
+        <div class="p-4 rounded-2xl bg-ivory-soft border border-gold/30 flex flex-col gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="font-display text-sm font-semibold text-navy-deep">${title}</div>
+              <div class="text-[11px] text-navy/65 mt-0.5">Ref: ${escapeHtml(ref)} &bull; Date: ${escapeHtml(date)}</div>
+            </div>
+            ${hasFile ? `<a href="${rec.dataUrl}" download="${escapeHtml(rec.name || title)}" class="px-3 py-1 rounded-lg bg-navy-deep text-gold-light text-[11px] font-semibold">Download</a>` : `<span class="text-[10px] uppercase tracking-wider text-navy/45">Pending Upload</span>`}
+          </div>
+          ${hasFile ? (isImg
+            ? `<img src="${rec.dataUrl}" alt="${title}" class="w-full h-44 object-contain rounded-xl bg-ivory border border-gold/20" />`
+            : `<iframe src="${rec.dataUrl}" class="w-full h-44 rounded-xl border border-gold/20 bg-white"></iframe>`
+          ) : `<div class="h-24 rounded-xl border border-dashed border-gold/35 flex items-center justify-center text-xs text-navy/50">Upload via Admin Panel to preview</div>`}
+        </div>
+      `;
+    }
+
+    function closeProjectModal() {
+      document.getElementById('project-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    /* ============================================================
+       5. CLIENTS & REVIEWS
+       ============================================================ */
+    let highlightedClientId = null;
+
+    function renderClients() {
+      const marquee = document.getElementById('clients-marquee');
+      const list = appState.clients.length ? appState.clients : [{ id: 'none', name: 'OM SANITATION Partners', sector: 'Jaipur', notes: '' }];
+      const repeated = [...list, ...list];
+      marquee.innerHTML = repeated.map((c) => `
+        <div class="px-6 py-2.5 rounded-full border border-gold/30 bg-navy text-sm font-display tracking-wider text-gold-light whitespace-nowrap">
+          ${escapeHtml(c.name)}
+        </div>
+      `).join('');
+
+      document.getElementById('clients-grid').innerHTML = list.map((c) => {
+        const hi = highlightedClientId === c.id;
+        return `
+          <div onclick="highlightedClientId='${hi ? '' : c.id}'; renderClients();" class="cursor-pointer p-5 rounded-2xl border ${hi ? 'border-gold-light bg-gold/15' : 'border-gold/20 bg-navy/70 hover:border-gold/50'} transition-all">
+            <div class="text-[10px] uppercase tracking-[0.2em] text-gold-light font-semibold">${escapeHtml(c.sector || 'Partner')}</div>
+            <div class="font-display text-base text-ivory mt-1">${escapeHtml(c.name)}</div>
+            <p class="text-xs text-ivory/65 mt-2">${escapeHtml(c.notes || 'Valued plumbing & consultancy client.')}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setReviewFilter(f) {
+      activeReviewFilter = f;
+      document.querySelectorAll('#review-filters button').forEach((b) => {
+        const on = b.dataset.rfilter === f;
+        b.className = on
+          ? 'px-4 py-2 rounded-lg text-xs font-semibold border border-gold/40 bg-navy-deep text-gold-light'
+          : 'px-4 py-2 rounded-lg text-xs font-semibold border border-gold/40 text-navy-deep hover:bg-gold/10';
+      });
+      renderReviews();
+    }
+
+    function renderReviews() {
+      const grid = document.getElementById('reviews-grid');
+      const items = appState.reviews.filter((r) => {
+        if (activeReviewFilter === '5') return Number(r.rating) === 5;
+        if (activeReviewFilter === '4') return Number(r.rating) >= 4;
+        return true;
+      });
+      if (!items.length) {
+        grid.innerHTML = `<div class="col-span-full py-10 text-center text-navy/60 border border-dashed border-gold/35 rounded-2xl">No reviews for this rating filter.</div>`;
+        return;
+      }
+      grid.innerHTML = items.map((r) => {
+        const stars = '★'.repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+        return `
+          <div class="p-6 rounded-2xl bg-ivory border border-gold/25 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <div class="text-gold tracking-widest text-sm">${stars}</div>
+                <span class="text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-full bg-ivory-soft text-navy/70 border border-gold/20">${escapeHtml(r.project || 'Project')}</span>
+              </div>
+              <p class="font-serif italic text-lg text-navy-deep leading-relaxed">&ldquo;${escapeHtml(r.text)}&rdquo;</p>
+            </div>
+            <div class="mt-5 pt-4 border-t border-gold/20">
+              <div class="font-semibold text-sm text-navy-deep">${escapeHtml(r.name)}</div>
+              <div class="text-xs text-navy/60">${escapeHtml(r.role || 'Client')}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /* ============================================================
+       6. CONTACT FORM -> WHATSAPP
+       ============================================================ */
+    function handleEnquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('eq-name').value.trim();
+      const phone = document.getElementById('eq-phone').value.trim();
+      const service = document.getElementById('eq-service').value;
+      const loc = document.getElementById('eq-location').value.trim();
+      const msg = document.getElementById('eq-message').value.trim();
+
+      if (!name || !phone || !msg) {
+        showToast('Please fill all required fields.', 'error');
+        return;
+      }
+      const text = `Hello OM SANITATION,%0A*Name:* ${encodeURIComponent(name)}%0A*Phone:* ${encodeURIComponent(phone)}%0A*Service:* ${encodeURIComponent(service)}%0A*Location:* ${encodeURIComponent(loc || 'Jaipur')}%0A*Details:* ${encodeURIComponent(msg)}`;
+      window.open(`https://wa.me/919929453338?text=${text}`, '_blank', 'noopener');
+      showToast('Opening WhatsApp enquiry...');
+      e.target.reset();
+    }
+
+    /* ============================================================
+       7. PORTFOLIO PDF GENERATION (jsPDF + print fallback)
+       ============================================================ */
+    function loadLogoDataUrlForPDF() {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.crossOrigin = 'anonymous';
+        img.onload = () => {
+          try {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.naturalWidth || 400;
+            canvas.height = img.naturalHeight || 400;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#fdfcfa';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.drawImage(img, 0, 0);
+            resolve(canvas.toDataURL('image/jpeg', 0.92));
+          } catch (e) {
+            resolve(null);
+          }
+        };
+        img.onerror = () => resolve(null);
+        img.src = 'logo.png';
+      });
+    }
+
+    async function generatePortfolioPDF() {
+      try {
+        if (!window.jspdf || !window.jspdf.jsPDF) {
+          showToast('Opening print preview for PDF...', 'success');
+          window.print();
+          return;
+        }
+        const { jsPDF } = window.jspdf;
+        const doc = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+
+        // Cover Header
+        doc.setFillColor(7, 23, 45);
+        doc.rect(0, 0, 210, 44, 'F');
+
+        // Optional Crest Medallion in PDF Header
+        const logoDataUrl = await loadLogoDataUrlForPDF();
+        let textX = 16;
+        if (logoDataUrl) {
+          doc.setFillColor(253, 252, 250);
+          doc.circle(26, 22, 13, 'F');
+          doc.addImage(logoDataUrl, 'JPEG', 16, 12, 20, 20);
+          textX = 44;
+        }
+
+        doc.setTextColor(215, 181, 109);
+        doc.setFontSize(22);
+        doc.text('OM SANITATION', textX, 20);
+        doc.setTextColor(253, 252, 250);
+        doc.setFontSize(10);
+        doc.text('Plumbing Services, Sanitation & Consultancy  |  Est. 2019  |  Jaipur, Rajasthan', textX, 28);
+        doc.text('Phone: +91 9929453338   •   Email: omsanitation3642@gmail.com   •   GSTIN: 08AAGFO5263R1ZI', textX, 35);
+
+        // Company Profile Summary
+        let y = 56;
+        doc.setTextColor(7, 23, 45);
+        doc.setFontSize(13);
+        doc.text('Company Profile', 16, y);
+        y += 6;
+        doc.setFontSize(9.5);
+        doc.setTextColor(60, 70, 85);
+        const profileLines = doc.splitTextToSize(
+          'Established in 2019 in Jaipur with 15+ years of combined team experience, OM SANITATION executes commercial, residential, industrial, and institutional plumbing, sanitation, fire-fighting, and MEP projects with BOQ compliance, proper documentation, and near-100% deadline accuracy.',
+          178
+        );
+        doc.text(profileLines, 16, y);
+        y += profileLines.length * 4.5 + 8;
+
+        // Projects Section
+        doc.setTextColor(7, 23, 45);
+        doc.setFontSize(13);
+        doc.text(`Featured Projects (${appState.projects.length})`, 16, y);
+        y += 7;
+
+        appState.projects.forEach((p) => {
+          if (y > 260) {
+            doc.addPage();
+            y = 20;
+          }
+          doc.setFontSize(10.5);
+          doc.setTextColor(7, 23, 45);
+          doc.text(`${p.title} (${p.category})`, 16, y);
+          y += 4.5;
+          doc.setFontSize(8.8);
+          doc.setTextColor(120, 95, 40);
+          doc.text(`Client: ${p.client}  |  Location: ${p.location}  |  ${p.year || ''}`, 18, y);
+          y += 4.5;
+          doc.setTextColor(60, 70, 85);
+          const dLines = doc.splitTextToSize(p.description || '', 174);
+          doc.text(dLines, 18, y);
+          y += dLines.length * 4 + 5;
+        });
+
+        if (y > 250) { doc.addPage(); y = 20; }
+        doc.setFontSize(12);
+        doc.setTextColor(7, 23, 45);
+        doc.text('Office Address', 16, y);
+        y += 6;
+        doc.setFontSize(9.5);
+        doc.text('24/29 Someshwarpuri, Jhalana Doongri, Bai Ji Ki Kothi, Jaipur, Rajasthan', 16, y);
+
+        doc.save('OM-SANITATION-Portfolio.pdf');
+        showToast('Portfolio PDF generated!');
+      } catch (err) {
+        console.error(err);
+        window.print();
+      }
+    }
+
+    /* ============================================================
+       8. PROTECTED ADMIN PANEL (CRUD + INDEXEDDB + BACKUP)
+       ============================================================ */
+    function openAdminModal() {
+      document.getElementById('admin-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      syncAdminView();
+    }
+
+    function closeAdminModal() {
+      document.getElementById('admin-modal').classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    function syncAdminView() {
+      document.getElementById('admin-gate').classList.toggle('hidden', isAdminUnlocked);
+      document.getElementById('admin-workspace').classList.toggle('hidden', !isAdminUnlocked);
+      document.getElementById('admin-logout-btn').classList.toggle('hidden', !isAdminUnlocked);
+      if (isAdminUnlocked) renderAdminTab();
+    }
+
+    function handleAdminLogin(e) {
+      e.preventDefault();
+      const val = document.getElementById('admin-pass-input').value;
+      if (val === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        document.getElementById('admin-pass-input').value = '';
+        showToast('Admin Panel unlocked');
+        syncAdminView();
+      } else {
+        showToast('Incorrect password', 'error');
+      }
+    }
+
+    function logoutAdmin() {
+      isAdminUnlocked = false;
+      editingProjectId = null;
+      showToast('Admin Panel locked');
+      syncAdminView();
+    }
+
+    function switchAdminTab(tab) {
+      activeAdminTab = tab;
+      editingProjectId = null;
+      document.querySelectorAll('[data-atab]').forEach((b) => {
+        const on = b.dataset.atab === tab;
+        b.className = on
+          ? 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider bg-navy-deep text-gold-light'
+          : 'px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider border border-gold/40 text-navy-deep';
+      });
+      renderAdminTab();
+    }
+
+    function renderAdminTab() {
+      const box = document.getElementById('admin-tab-content');
+      if (activeAdminTab === 'projects') {
+        const editP = editingProjectId ? appState.projects.find((x) => x.id === editingProjectId) : null;
+        box.innerHTML = `
+          <form onsubmit="saveAdminProject(event)" class="p-5 rounded-2xl bg-ivory-soft border border-gold/30 space-y-4 mb-6">
+            <div class="flex items-center justify-between">
+              <h4 class="font-display text-base text-navy-deep">${editP ? 'Edit Project' : 'Add New Project'}</h4>
+              ${editP ? `<button type="button" onclick="editingProjectId=null; renderAdminTab()" class="text-xs text-gold font-semibold">Cancel Edit</button>` : ''}
+            </div>
+            <div class="grid sm:grid-cols-3 gap-3">
+              <input id="ap-title" required value="${escapeHtml(editP?.title || '')}" placeholder="Project Title *" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <select id="ap-cat" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm">
+                ${['Commercial','Residential','Industrial','Institutional'].map((c) => `<option ${editP?.category===c?'selected':''}>${c}</option>`).join('')}
+              </select>
+              <input id="ap-client" required value="${escapeHtml(editP?.client || '')}" placeholder="Client Name *" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <input id="ap-location" required value="${escapeHtml(editP?.location || '')}" placeholder="Location *" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <input id="ap-year" value="${escapeHtml(editP?.year || '2026')}" placeholder="Year" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <input id="ap-value" value="${escapeHtml(editP?.value || '')}" placeholder="Value / Scope summary" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+            </div>
+            <textarea id="ap-desc" rows="2" required placeholder="Full project description *" class="w-full px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm">${escapeHtml(editP?.description || '')}</textarea>
+            <div class="grid sm:grid-cols-2 gap-3 text-xs">
+              <label class="block p-3 rounded-lg bg-white border border-gold/25">
+                <span class="font-bold text-navy-deep block mb-1">Upload Project Photo (Image)</span>
+                <input type="file" id="ap-photo-file" accept="image/*" class="w-full" />
+              </label>
+              <label class="block p-3 rounded-lg bg-white border border-gold/25">
+                <span class="font-bold text-navy-deep block mb-1">Or Photo URL</span>
+                <input type="url" id="ap-photo-url" placeholder="https://..." class="w-full px-2 py-1 border rounded" />
+              </label>
+              <label class="block p-3 rounded-lg bg-white border border-gold/25">
+                <span class="font-bold text-navy-deep block mb-1">Completion Certificate (PDF/Image)</span>
+                <input type="text" id="ap-cert-ref" value="${escapeHtml(editP?.certificate?.ref || '')}" placeholder="Cert Ref #" class="w-full px-2 py-1 border rounded mb-1.5" />
+                <input type="file" id="ap-cert-file" accept="image/*,application/pdf" class="w-full" />
+              </label>
+              <label class="block p-3 rounded-lg bg-white border border-gold/25">
+                <span class="font-bold text-navy-deep block mb-1">Work Order (PDF/Image)</span>
+                <input type="text" id="ap-wo-ref" value="${escapeHtml(editP?.workOrder?.ref || '')}" placeholder="WO Ref #" class="w-full px-2 py-1 border rounded mb-1.5" />
+                <input type="file" id="ap-wo-file" accept="image/*,application/pdf" class="w-full" />
+              </label>
+            </div>
+            <button type="submit" class="btn-gold px-5 py-2.5 rounded-lg text-xs font-bold uppercase tracking-wider">${editP ? 'Update Project' : 'Add Project'}</button>
+          </form>
+
+          <div class="space-y-2.5">
+            ${appState.projects.map((p) => `
+              <div class="flex flex-wrap items-center justify-between gap-3 p-4 rounded-xl bg-white border border-gold/25">
+                <div>
+                  <div class="font-display text-sm font-semibold text-navy-deep">${escapeHtml(p.title)} <span class="text-xs font-sans text-gold">(${escapeHtml(p.category)})</span></div>
+                  <div class="text-xs text-navy/60">${escapeHtml(p.client)} &bull; ${escapeHtml(p.location)}</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="editingProjectId='${p.id}'; renderAdminTab()" class="px-3 py-1.5 rounded-lg border border-gold/40 text-xs font-semibold text-navy-deep hover:bg-gold/10">Edit</button>
+                  <button onclick="deleteAdminProject('${p.id}')" class="px-3 py-1.5 rounded-lg border border-red-300 text-xs font-semibold text-red-700 hover:bg-red-50">Delete</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeAdminTab === 'clients') {
+        box.innerHTML = `
+          <form onsubmit="addAdminClient(event)" class="p-5 rounded-2xl bg-ivory-soft border border-gold/30 grid sm:grid-cols-4 gap-3 mb-6">
+            <input id="ac-name" required placeholder="Client Name *" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+            <input id="ac-sector" placeholder="Sector (e.g. Commercial)" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+            <input id="ac-notes" placeholder="Short note" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+            <button type="submit" class="btn-gold px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Add Client</button>
+          </form>
+          <div class="space-y-2">
+            ${appState.clients.map((c) => `
+              <div class="flex items-center justify-between p-3.5 rounded-xl bg-white border border-gold/25 text-sm">
+                <div><strong>${escapeHtml(c.name)}</strong> <span class="text-xs text-gold">(${escapeHtml(c.sector)})</span></div>
+                <button onclick="removeAdminClient('${c.id}')" class="px-3 py-1 rounded-lg border border-red-300 text-xs text-red-700">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (activeAdminTab === 'reviews') {
+        box.innerHTML = `
+          <form onsubmit="addAdminReview(event)" class="p-5 rounded-2xl bg-ivory-soft border border-gold/30 space-y-3 mb-6">
+            <div class="grid sm:grid-cols-4 gap-3">
+              <input id="ar-name" required placeholder="Client Name *" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <input id="ar-role" placeholder="Role / Company" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <input id="ar-project" placeholder="Project Tag" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <select id="ar-rating" class="px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm">
+                <option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option>
+              </select>
+            </div>
+            <div class="flex gap-3">
+              <input id="ar-text" required placeholder="Review text *" class="flex-1 px-3 py-2 rounded-lg border border-gold/35 bg-white text-sm" />
+              <button type="submit" class="btn-gold px-5 py-2 rounded-lg text-xs font-bold uppercase tracking-wider">Add Review</button>
+            </div>
+          </form>
+          <div class="space-y-2">
+            ${appState.reviews.map((r) => `
+              <div class="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-white border border-gold/25 text-sm">
+                <div><strong>${escapeHtml(r.name)}</strong> (${r.rating}★) — <span class="text-xs text-navy/70">${escapeHtml(r.text)}</span></div>
+                <button onclick="removeAdminReview('${r.id}')" class="px-3 py-1 rounded-lg border border-red-300 text-xs text-red-700 shrink-0">Remove</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="grid sm:grid-cols-3 gap-4">
+            <button onclick="exportBackupJSON()" class="p-5 rounded-2xl bg-ivory-soft border border-gold/35 text-left hover:border-gold">
+              <div class="font-display text-sm font-semibold text-navy-deep">Export JSON Backup</div>
+              <p class="text-xs text-navy/65 mt-1">Download metadata for projects, clients &amp; reviews.</p>
+            </button>
+            <label class="cursor-pointer p-5 rounded-2xl bg-ivory-soft border border-gold/35 text-left hover:border-gold">
+              <div class="font-display text-sm font-semibold text-navy-deep">Import JSON Backup</div>
+              <p class="text-xs text-navy/65 mt-1">Restore from a previously exported JSON file.</p>
+              <input type="file" accept="application/json" onchange="importBackupJSON(event)" class="hidden" />
+            </label>
+            <button onclick="resetToDefaults()" class="p-5 rounded-2xl bg-red-50 border border-red-200 text-left hover:border-red-400">
+              <div class="font-display text-sm font-semibold text-red-800">Reset to Defaults</div>
+              <p class="text-xs text-red-700/80 mt-1">Restore starter projects, clients &amp; reviews.</p>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    async function saveAdminProject(e) {
+      e.preventDefault();
+      const id = editingProjectId || 'proj-' + Date.now();
+      const existing = editingProjectId ? appState.projects.find((x) => x.id === editingProjectId) : null;
+      const proj = existing ? JSON.parse(JSON.stringify(existing)) : {
+        id, photos: [], certificate: { ref: '', date: '', fileId: null, fileName: '' },
+        workOrder: { ref: '', date: '', fileId: null, fileName: '' }, highlights: ['BOQ compliant execution', 'Verified site documentation'], attachments: []
+      };
+
+      proj.title = document.getElementById('ap-title').value.trim();
+      proj.category = document.getElementById('ap-cat').value;
+      proj.client = document.getElementById('ap-client').value.trim();
+      proj.location = document.getElementById('ap-location').value.trim();
+      proj.year = document.getElementById('ap-year').value.trim();
+      proj.value = document.getElementById('ap-value').value.trim();
+      proj.description = document.getElementById('ap-desc').value.trim();
+      proj.certificate.ref = document.getElementById('ap-cert-ref').value.trim();
+      proj.workOrder.ref = document.getElementById('ap-wo-ref').value.trim();
+
+      const photoFile = document.getElementById('ap-photo-file').files[0];
+      if (photoFile) {
+        const fid = 'ph-' + Date.now();
+        const dataUrl = await readFileAsDataURL(photoFile);
+        await idb.set(fid, dataUrl, photoFile.name, photoFile.type);
+        proj.photos.unshift({ id: fid, fileId: fid, name: photoFile.name });
+      }
+      const photoUrl = document.getElementById('ap-photo-url').value.trim();
+      if (photoUrl) proj.photos.unshift({ id: 'url-' + Date.now(), url: photoUrl, name: 'External Photo' });
+
+      const certFile = document.getElementById('ap-cert-file').files[0];
+      if (certFile) {
+        const fid = 'cert-' + Date.now();
+        await idb.set(fid, await readFileAsDataURL(certFile), certFile.name, certFile.type);
+        proj.certificate.fileId = fid;
+        proj.certificate.fileName = certFile.name;
+        proj.certificate.date = new Date().toISOString().slice(0, 10);
+      }
+
+      const woFile = document.getElementById('ap-wo-file').files[0];
+      if (woFile) {
+        const fid = 'wo-' + Date.now();
+        await idb.set(fid, await readFileAsDataURL(woFile), woFile.name, woFile.type);
+        proj.workOrder.fileId = fid;
+        proj.workOrder.fileName = woFile.name;
+        proj.workOrder.date = new Date().toISOString().slice(0, 10);
+      }
+
+      if (existing) {
+        const idx = appState.projects.findIndex((x) => x.id === existing.id);
+        appState.projects[idx] = proj;
+        showToast('Project updated');
+      } else {
+        appState.projects.unshift(proj);
+        showToast('Project added');
+      }
+      editingProjectId = null;
+      saveState();
+      renderProjects();
+      renderAdminTab();
+    }
+
+    function deleteAdminProject(id) {
+      appState.projects = appState.projects.filter((p) => p.id !== id);
+      saveState();
+      renderProjects();
+      renderAdminTab();
+      showToast('Project removed');
+    }
+
+    function addAdminClient(e) {
+      e.preventDefault();
+      appState.clients.unshift({
+        id: 'cl-' + Date.now(),
+        name: document.getElementById('ac-name').value.trim(),
+        sector: document.getElementById('ac-sector').value.trim() || 'Partner',
+        notes: document.getElementById('ac-notes').value.trim(),
+      });
+      saveState();
+      renderClients();
+      renderAdminTab();
+      showToast('Client added');
+    }
+
+    function removeAdminClient(id) {
+      appState.clients = appState.clients.filter((c) => c.id !== id);
+      saveState();
+      renderClients();
+      renderAdminTab();
+      showToast('Client removed');
+    }
+
+    function addAdminReview(e) {
+      e.preventDefault();
+      appState.reviews.unshift({
+        id: 'rv-' + Date.now(),
+        name: document.getElementById('ar-name').value.trim(),
+        role: document.getElementById('ar-role').value.trim(),
+        project: document.getElementById('ar-project').value.trim() || 'Project',
+        rating: Number(document.getElementById('ar-rating').value) || 5,
+        text: document.getElementById('ar-text').value.trim(),
+      });
+      saveState();
+      renderReviews();
+      renderAdminTab();
+      showToast('Review added');
+    }
+
+    function removeAdminReview(id) {
+      appState.reviews = appState.reviews.filter((r) => r.id !== id);
+      saveState();
+      renderReviews();
+      renderAdminTab();
+      showToast('Review removed');
+    }
+
+    function exportBackupJSON() {
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'om-sanitation-backup.json';
+      a.click();
+      showToast('JSON backup exported');
+    }
+
+    function importBackupJSON(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (parsed && Array.isArray(parsed.projects)) {
+            appState = parsed;
+            saveState();
+            renderProjects();
+            renderClients();
+            renderReviews();
+            renderAdminTab();
+            showToast('Backup imported successfully');
+          } else {
+            showToast('Invalid JSON structure', 'error');
+          }
+        } catch {
+          showToast('Failed to parse JSON', 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetToDefaults() {
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      renderProjects();
+      renderClients();
+      renderReviews();
+      renderAdminTab();
+      showToast('Reset to defaults');
+    }
+
+    /* Escape key closes modals */
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProjectModal();
+        closeAdminModal();
+        toggleMobileDrawer(false);
+      }
+    });
+
+    /* ============================================================
+       9. BOOTSTRAP
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year-span').textContent = new Date().getFullYear();
+      renderServices();
+      renderProjectFilters();
+      renderProjects();
+      renderClients();
+      renderReviews();
+      initObservers();
+    });
+  </script>
+</body>
+</html>
